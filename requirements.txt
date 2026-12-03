@@ -1,0 +1,4 @@
+notebook==7.6.5
+pyspark==3.5.8
+psutil==7.2.2
+matplotlib==3.11.2
