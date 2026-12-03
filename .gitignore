@@ -1,0 +1,10 @@
+/.venv/
+/.venv-setup-cache/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+/openfoodfacts-products.jsonl.gz
+/data/sumber/
+/data/raw/
+/data/spark_tmp/
