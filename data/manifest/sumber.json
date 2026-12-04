@@ -1,0 +1,26 @@
+{
+  "arsip": "data/sumber/openfoodfacts-products.jsonl.gz",
+  "url_unduh": "https://huggingface.co/datasets/openfoodfacts/openfoodfacts-jsonl-export/resolve/e584cacb3c3f9246be8902a74ed257c5f3e40a19/openfoodfacts-products.jsonl.gz",
+  "revisi": "e584cacb3c3f9246be8902a74ed257c5f3e40a19",
+  "tanggal_unduh_perkiraan_wib": "2026-11-30",
+  "dasar_tanggal_unduh": "waktu modifikasi file arsip lokal dalam WIB",
+  "ukuran_byte": 7683519547,
+  "sha256_resmi": "f9d8a7eafec73d0b97be6fa44e988efce77b9510a462061f1f344691bec5e6e8",
+  "sha256_lokal": "f9d8a7eafec73d0b97be6fa44e988efce77b9510a462061f1f344691bec5e6e8",
+  "checksum_cocok": true,
+  "target_byte_per_potongan": 250000000,
+  "sampel_json_valid": 72,
+  "posisi_sampel": "baris pertama, tengah, dan terakhir pada setiap potongan",
+  "contoh_struktur": {
+    "file": "data/raw/openfoodfacts_001.jsonl",
+    "baris": 5451,
+    "categories_tags": [
+      "en:seafood",
+      "en:frozen-foods",
+      "en:frozen-seafood"
+    ],
+    "nutriments": {
+      "sugars_100g": 2.35
+    }
+  }
+}

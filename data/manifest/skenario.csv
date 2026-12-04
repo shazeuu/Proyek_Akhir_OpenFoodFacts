@@ -1,0 +1,4 @@
+target_gb,daftar_input,jumlah_file,ukuran_aktual_byte,jumlah_baris
+1,input_1gb.csv,4,999947818,42811
+3,input_3gb.csv,12,2999883083,128724
+6,input_6gb.csv,24,5999717411,262507

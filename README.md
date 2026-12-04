@@ -5,6 +5,42 @@
 **Judul proyek**  
 Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandingan CSV vs Parquet dalam Studi Distributed Computing
 
+## Status proyek
+
+| Tahap | Status | Bukti |
+| --- | --- | --- |
+| 01 · Rancangan dan pembagian peran | Dokumentasi selesai | Skenario uji, metrik, dan pembagian peran tercatat di README ini. |
+| 02 · Lingkungan PySpark lokal | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) menyimpan hasil uji Spark `local[2]` dengan 5 baris dan total 15, lalu sesi ditutup. |
+| 03 · Penyiapan data mentah | Terverifikasi | [Ringkasan skenario](data/manifest/skenario.csv) mencatat 24 potongan JSONL dan total 5.999.717.411 byte pada input terbesar. |
+
+### Menjalankan ulang uji Tahap 02
+
+Uji tersimpan memakai Python 3.11.16, Jupyter Notebook 7.6.5, PySpark 3.5.8, dan Eclipse Temurin JDK 17.0.21.1. Dependensi Python tercatat di [requirements.txt](requirements.txt).
+
+1. Buka `Proyek_Open_Food_Facts.ipynb` dari folder proyek di VS Code. Letakkan JDK di `.venv/jdk-17/` agar sel pertama mengenalinya.
+2. Pilih kernel `.venv/Scripts/python.exe`, restart kernel, lalu jalankan kedua sel dari atas.
+3. Periksa bahwa hasilnya `Jumlah baris = 5, total = 15.` diikuti `Sesi Spark ditutup.` Simpan notebook dengan outputnya.
+
+### Menyiapkan ulang data Tahap 03
+
+Arsip Open Food Facts dikunci pada revisi `e584cac`. Simpan `openfoodfacts-products.jsonl.gz` di `data/sumber/`. Ukuran arsip, SHA-256 resmi dan lokal, serta dasar perkiraan tanggal unduh tercatat di [sumber.json](data/manifest/sumber.json). [Unduh arsip Open Food Facts pada revisi ini](https://huggingface.co/datasets/openfoodfacts/openfoodfacts-jsonl-export/resolve/e584cacb3c3f9246be8902a74ed257c5f3e40a19/openfoodfacts-products.jsonl.gz).
+
+Untuk menyiapkan data dari salinan proyek yang folder `data/raw/`-nya belum terbentuk, jalankan dari PowerShell di folder proyek.
+
+```powershell
+& .\.venv\Scripts\python.exe .\src\siapkan_data.py
+```
+
+Skrip memverifikasi SHA-256 arsip, mengambil rekaman berurutan, lalu membentuk 24 potongan di `data/raw/` dengan target 250.000.000 byte per file. Baris yang melewati target masuk ke potongan berikutnya. Ukuran skenario dihitung dari total byte file JSONL yang tercantum dalam daftar input. Arsip dan potongan disimpan lokal, sementara daftar input dan ringkasan ukuran disimpan di `data/manifest/`.
+
+| Skenario | Jumlah potongan | Ukuran aktual (byte) | Jumlah baris |
+| --- | ---: | ---: | ---: |
+| [1 GB](data/manifest/input_1gb.csv) | 4 | 999.947.818 | 42.811 |
+| [3 GB](data/manifest/input_3gb.csv) | 12 | 2.999.883.083 | 128.724 |
+| [6 GB](data/manifest/input_6gb.csv) | 24 | 5.999.717.411 | 262.507 |
+
+Daftar 1 GB memuat potongan 001–004, daftar 3 GB memuat 001–012, dan daftar 6 GB memuat 001–024. Sebanyak 72 sampel dari baris pertama, tengah, dan terakhir setiap potongan berhasil dibaca sebagai objek JSON utuh.
+
 ## Pertanyaan dan hasil pengolahan
 
 Bagaimana waktu eksekusi PySpark berubah saat ukuran data bertambah dari sekitar 1 GB ke 3 GB dan 6 GB, serta saat jumlah thread ditingkatkan dari 1 ke 2 dan 4?
@@ -47,7 +83,7 @@ Semua commit proyek dikirim dari satu akun GitHub. Awali judul commit dengan nam
 - `Imam Fahlevi - Tahap 01 - Susun rancangan proyek dan pembagian peran`
 - `Rahmat - Tahap 02 - Siapkan lingkungan dan verifikasi Spark lokal`
 
-Masukkan perubahan dan bukti yang relevan dengan tahap tersebut. Arsip sumber, potongan data mentah, lingkungan virtual, dan file sementara Spark tersimpan di perangkat.
+Setelah satu tahap terverifikasi selesai, perbarui status dan langkah yang relevan di README. Masukkan pembaruan README, perubahan, dan bukti tahap itu dalam commit yang sama. Arsip sumber, potongan data mentah, lingkungan virtual, dan file sementara Spark tersimpan di perangkat.
 
 ## Jadwal internal
 
