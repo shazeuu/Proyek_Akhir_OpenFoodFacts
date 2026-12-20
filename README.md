@@ -12,6 +12,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 01 · Rancangan dan pembagian peran | Dokumentasi selesai | Skenario uji, metrik, dan pembagian peran tercatat di README ini. |
 | 02 · Lingkungan PySpark lokal | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) menyimpan hasil uji Spark `local[2]` dengan 5 baris dan total 15, lalu sesi ditutup. |
 | 03 · Penyiapan data mentah | Terverifikasi | [Ringkasan skenario](data/manifest/skenario.csv) mencatat 24 potongan JSONL dan total 5.999.717.411 byte pada input terbesar. |
+| 04 · Pemeriksaan dan penyaringan data | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 1.000 rekaman sebelum penyaringan, 29 rekaman lolos, dan 30 baris produk-kategori. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -40,6 +41,14 @@ Skrip memverifikasi SHA-256 arsip, mengambil rekaman berurutan, lalu membentuk 2
 | [6 GB](data/manifest/input_6gb.csv) | 24 | 5.999.717.411 | 262.507 |
 
 Daftar 1 GB memuat potongan 001–004, daftar 3 GB memuat 001–012, dan daftar 6 GB memuat 001–024. Sebanyak 72 sampel dari baris pertama, tengah, dan terakhir setiap potongan berhasil dibaca sebagai objek JSON utuh.
+
+### Menjalankan ulang Tahap 04
+
+Di notebook proyek, gunakan kernel `.venv` dan jalankan kedua sel kode Tahap 04 secara berurutan. Sel pertama membuat sampel 1.000 baris dari `data/raw/openfoodfacts_001.jsonl` di `data/spark_tmp/tahap_04/` dan memeriksa skema, nilai gula, serta kategori. Sel kedua memakai [src/siapkan_analisis.py](src/siapkan_analisis.py) untuk menyaring sampel, menghitung jumlah rekaman yang lolos, dan menampilkan contoh DataFrame analisis.
+
+Kategori yang dipakai adalah biskuit, sereal sarapan, dan cokelat. Produk bertag minuman, rekaman dengan indikasi satuan volume, basis gizi selain `100g`, dan satuan gula selain `g` dikeluarkan. Gula diterima pada rentang 0–100, termasuk nol. Tag target yang berulang pada rekaman yang sama dihitung sekali per kategori. Nilai `_100g` di Open Food Facts bisa merujuk pada 100 g atau 100 mL. [Dokumentasi Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/html/data-fields.txt).
+
+Pada sampel, **29 dari 1.000 rekaman lolos** dan menghasilkan **30 baris produk-kategori**. Satu produk masuk ke dua kategori. Rinciannya 22 baris biskuit, 8 baris cokelat, dan 0 baris sereal sarapan. Satu rekaman sereal sarapan yang ditemukan saat audit tersaring karena kolom satuan gulanya kosong. Uji terpisah dengan data buatan mengonfirmasi bahwa gula nol lolos dan tag berulang dihitung sekali per kategori.
 
 ## Pertanyaan dan hasil pengolahan
 
@@ -83,7 +92,7 @@ Semua commit proyek dikirim dari satu akun GitHub. Awali judul commit dengan nam
 - `Imam Fahlevi - Tahap 01 - Susun rancangan proyek dan pembagian peran`
 - `Rahmat - Tahap 02 - Siapkan lingkungan dan verifikasi Spark lokal`
 
-Setelah satu tahap terverifikasi selesai, perbarui status dan langkah yang relevan di README. Masukkan pembaruan README, perubahan, dan bukti tahap itu dalam commit yang sama. Arsip sumber, potongan data mentah, lingkungan virtual, dan file sementara Spark tersimpan di perangkat.
+Awali setiap tahap di notebook dengan sel Markdown berisi judul, penanggung jawab, tujuan, cara menjalankan, dan hasil yang diharapkan. Untuk tahap yang dikerjakan di luar notebook, sertakan lokasi hasil dan fungsi singkat setiap folder atau berkas utama. Setelah satu tahap terverifikasi selesai, perbarui status dan langkah yang relevan di README. Masukkan pembaruan README, perubahan, dan bukti tahap itu dalam commit yang sama. Arsip sumber, potongan data mentah, lingkungan virtual, dan file sementara Spark tersimpan di perangkat.
 
 ## Jadwal internal
 
