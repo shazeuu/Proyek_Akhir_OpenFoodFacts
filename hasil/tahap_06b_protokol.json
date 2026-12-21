@@ -1,0 +1,57 @@
+{
+  "model_pemrosesan": "paralelisme lokal pada satu laptop",
+  "sistem_operasi": "Windows-10-10.0.26300-SP0",
+  "prosesor_logis": 16,
+  "ram_total_byte": 16234950656,
+  "drive_input": "F:",
+  "python": "3.11.16",
+  "pyspark": "3.5.8",
+  "konfigurasi_spark": {
+    "spark.driver.host": "127.0.0.1",
+    "spark.driver.bindAddress": "127.0.0.1",
+    "spark.driver.memory": "1g",
+    "spark.sql.files.maxPartitionBytes": "134217728",
+    "spark.sql.files.openCostInBytes": "4194304",
+    "spark.sql.files.minPartitionNum": "1",
+    "spark.sql.shuffle.partitions": "4",
+    "spark.sql.adaptive.enabled": "false",
+    "spark.ui.enabled": "false"
+  },
+  "input": {
+    "1": {
+      "input_byte": 999947818,
+      "jumlah_file": 4
+    },
+    "3": {
+      "input_byte": 2999883083,
+      "jumlah_file": 12
+    },
+    "6": {
+      "input_byte": 5999717411,
+      "jumlah_file": 24
+    }
+  },
+  "urutan_thread_per_ukuran": [
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      2,
+      4,
+      1
+    ],
+    [
+      4,
+      1,
+      2
+    ]
+  ],
+  "pemanasan": "Spark range(1) satu partisi di luar timer dan tanpa membaca file input",
+  "cache_os": "Cache sistem operasi alami pada laptop. Akses terdahulu dan urutan pengulangan dicatat.",
+  "durasi": "Dari sebelum pembacaan JSONL sampai collect tabel agregasi yang sudah difilter dan diurutkan",
+  "interval_ram_detik": 0.2,
+  "batas_proses_detik": 480,
+  "sha256_kode_pengolahan": "cca220b85d9cdd6dd3890fdbba308d6f9820a333ac83614c01d1009c3f599d69"
+}

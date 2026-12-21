@@ -15,6 +15,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 04 · Pemeriksaan dan penyaringan data | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 1.000 rekaman sebelum penyaringan, 29 rekaman lolos, dan 30 baris produk-kategori. |
 | 05 · Validasi agregasi gula | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 3 biskuit valid dengan rata-rata 8 g per 100 g pada `local[1]`, `local[2]`, dan `local[4]`. |
 | 06A · Demo penggunaan cache RAM | Terverifikasi | [Bukti cache](hasil/tahap_06a_cache.json) mencatat 2 dari 2 partisi di RAM, sebesar 5.759 byte. |
+| 06B · Benchmark utama | Terverifikasi | [Log benchmark](hasil/tahap_06b_benchmark.csv) mencatat 27 percobaan berhasil dengan hasil agregasi konsisten untuk setiap ukuran input. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -60,15 +61,28 @@ Hitungan manual memberi **3 produk biskuit valid dengan rata-rata (8 + 16 + 0) �
 
 Hasil tersimpan di notebook. Ketiga konfigurasi menghasilkan **3 produk valid dan rata-rata 8 g per 100 g**, sesuai hitungan manual. Semua sesi Spark ditutup setelah pengujian.
 
-### Menjalankan ulang Tahap 06A
+### Menjalankan ulang Tahap 06A dan 06B
 
-Jalankan demo cache dengan Python dari `.venv`. Opsi `--tahan-detik 30` memberi waktu untuk melihat Spark UI.
+Bila bertanggung jawab atas tahap ini, dibantu Rahmat. Untuk mengulang seluruh rangkaian, jalankan dua perintah berikut secara berurutan dari PowerShell di folder proyek. Opsi `--tahan-detik 30` memberi waktu untuk membuka tab **Storage** pada URL Spark UI yang tercetak sebelum sesi demo ditutup.
 
 ```powershell
 & .\.venv\Scripts\python.exe -m src.demo_cache --hasil hasil/ulang_tahap_06 --tahan-detik 30
+if ($LASTEXITCODE -eq 0) {
+    & .\.venv\Scripts\python.exe -m src.benchmark_utama --hasil hasil/ulang_tahap_06
+}
 ```
 
 **06A · Cache RAM.** Skrip membaca satu potongan JSONL berukuran 249.993.081 byte, menyaringnya dengan aturan Tahap 04, dan mengisi cache `MEMORY_ONLY` dengan aksi `count()`. Dari 348 baris produk-kategori, Spark UI menunjukkan **5.759 byte di RAM, 2 dari 2 partisi tersimpan, dan 0 byte cache di disk**. Sesi demo ditutup sebelum 06B. [Salinan tab Storage](hasil/tahap_06a_storage.html) · [Metrik cache](hasil/tahap_06a_cache.json).
+
+**06B · Benchmark utama.** Skrip memakai manifest 1, 3, dan 6 GB serta fungsi penyaringan dan agregasi proyek. Untuk setiap ukuran, urutan thread per ronde adalah 1–2–4, 2–4–1, dan 4–1–2. Tiap percobaan berjalan dalam proses Spark baru. Pemanasan memakai `spark.range(1).count()` di luar timer. Cache sistem operasi berlangsung alami, termasuk akses potongan pertama saat demo 06A. RAM tersedia dicatat saat mulai dan disampel setiap 0,2 detik selama pengukuran. Durasi dimulai sebelum pembacaan JSONL dan berakhir saat tabel agregasi tersedia. Pengujian ini mengukur paralelisme lokal pada satu laptop. Pengaturan dan batas pengukuran tercatat di [protokol benchmark](hasil/tahap_06b_protokol.json).
+
+| Skenario | Input aktual (byte) | Partisi input | Percobaan berhasil |
+| --- | ---: | ---: | ---: |
+| 1 GB | 999.947.818 | 8 | 9 |
+| 3 GB | 2.999.883.083 | 24 | 9 |
+| 6 GB | 5.999.717.411 | 48 | 9 |
+
+Seluruh percobaan berhasil pada upaya pertama. Jumlah produk per kategori identik dan rata-rata gula konsisten pada setiap ukuran input, dengan toleransi perbandingan absolut `1e-9` dan relatif `1e-10`. RAM tersedia terendah yang tercatat adalah **2.468.687.872 byte**. Durasi, RAM, dan hasil agregasi setiap percobaan tercantum di [log benchmark](hasil/tahap_06b_benchmark.csv).
 
 ## Pertanyaan dan hasil pengolahan
 
