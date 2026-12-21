@@ -68,3 +68,10 @@ def bentuk_data_analisis(pemeriksaan: DataFrame) -> DataFrame:
         F.explode("kategori_target").alias("kategori"),
         "gula_100g",
     )
+
+
+def agregasi_gula(data_analisis: DataFrame) -> DataFrame:
+    return data_analisis.groupBy("kategori").agg(
+        F.count("*").alias("jumlah_produk_valid"),
+        F.avg("gula_100g").alias("rata_rata_gula_100g"),
+    )

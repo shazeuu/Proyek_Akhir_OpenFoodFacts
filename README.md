@@ -13,6 +13,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 02 · Lingkungan PySpark lokal | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) menyimpan hasil uji Spark `local[2]` dengan 5 baris dan total 15, lalu sesi ditutup. |
 | 03 · Penyiapan data mentah | Terverifikasi | [Ringkasan skenario](data/manifest/skenario.csv) mencatat 24 potongan JSONL dan total 5.999.717.411 byte pada input terbesar. |
 | 04 · Pemeriksaan dan penyaringan data | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 1.000 rekaman sebelum penyaringan, 29 rekaman lolos, dan 30 baris produk-kategori. |
+| 05 · Validasi agregasi gula | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 3 biskuit valid dengan rata-rata 8 g per 100 g pada `local[1]`, `local[2]`, dan `local[4]`. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -49,6 +50,14 @@ Di notebook proyek, gunakan kernel `.venv` dan jalankan kedua sel kode Tahap 04 
 Kategori yang dipakai adalah biskuit, sereal sarapan, dan cokelat. Produk bertag minuman, rekaman dengan indikasi satuan volume, basis gizi selain `100g`, dan satuan gula selain `g` dikeluarkan. Gula diterima pada rentang 0–100, termasuk nol. Tag target yang berulang pada rekaman yang sama dihitung sekali per kategori. Nilai `_100g` di Open Food Facts bisa merujuk pada 100 g atau 100 mL. [Dokumentasi Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server/blob/main/html/data-fields.txt).
 
 Pada sampel, **29 dari 1.000 rekaman lolos** dan menghasilkan **30 baris produk-kategori**. Satu produk masuk ke dua kategori. Rinciannya 22 baris biskuit, 8 baris cokelat, dan 0 baris sereal sarapan. Satu rekaman sereal sarapan yang ditemukan saat audit tersaring karena kolom satuan gulanya kosong. Uji terpisah dengan data buatan mengonfirmasi bahwa gula nol lolos dan tag berulang dihitung sekali per kategori.
+
+### Menjalankan ulang Tahap 05
+
+Jalankan sel Tahap 05 di notebook dengan kernel `.venv` setelah sesi Spark sebelumnya ditutup. Sel membaca tujuh rekaman dari [data uji Tahap 05](data/uji/validasi_gula_tahap_05.jsonl). Fungsi penyaringan dan agregasi di [src/siapkan_analisis.py](src/siapkan_analisis.py) dijalankan pada sesi `local[1]`, `local[2]`, dan `local[4]` secara berurutan.
+
+Hitungan manual memberi **3 produk biskuit valid dengan rata-rata (8 + 16 + 0) ÷ 3 = 8 g per 100 g**. Sel memeriksa keputusan penyaringan untuk ketujuh rekaman dan membandingkan jumlah produk serta rata-rata dengan hitungan manual pada setiap sesi. Tag biskuit berulang pada `UJI-01` dihitung sekali.
+
+Hasil tersimpan di notebook. Ketiga konfigurasi menghasilkan **3 produk valid dan rata-rata 8 g per 100 g**, sesuai hitungan manual. Semua sesi Spark ditutup setelah pengujian.
 
 ## Pertanyaan dan hasil pengolahan
 
