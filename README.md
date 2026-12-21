@@ -16,6 +16,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 05 · Validasi agregasi gula | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 3 biskuit valid dengan rata-rata 8 g per 100 g pada `local[1]`, `local[2]`, dan `local[4]`. |
 | 06A · Demo penggunaan cache RAM | Terverifikasi | [Bukti cache](hasil/tahap_06a_cache.json) mencatat 2 dari 2 partisi di RAM, sebesar 5.759 byte. |
 | 06B · Benchmark utama | Terverifikasi | [Log benchmark](hasil/tahap_06b_benchmark.csv) mencatat 27 percobaan berhasil dengan hasil agregasi konsisten untuk setiap ukuran input. |
+| 07 · Perbandingan CSV dan Parquet | Terverifikasi | [Ringkasan format](hasil/tahap_07_ringkasan.csv) mencatat 8 percobaan pada 9.814 baris yang identik dan ringkasan gula yang sama. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -83,6 +84,25 @@ if ($LASTEXITCODE -eq 0) {
 | 6 GB | 5.999.717.411 | 48 | 9 |
 
 Seluruh percobaan berhasil pada upaya pertama. Jumlah produk per kategori identik dan rata-rata gula konsisten pada setiap ukuran input, dengan toleransi perbandingan absolut `1e-9` dan relatif `1e-10`. RAM tersedia terendah yang tercatat adalah **2.468.687.872 byte**. Durasi, RAM, dan hasil agregasi setiap percobaan tercantum di [log benchmark](hasil/tahap_06b_benchmark.csv).
+
+### Menjalankan ulang Tahap 07
+
+Bila bertanggung jawab atas tahap ini, dibantu Rahmat. Uji kecil memakai 1.000 baris mentah dari potongan 001. Uji penuh mengambil baris yang lolos penyaringan dari skenario 6 GB sebelum agregasi. Kedua format berisi kolom `kode_produk` dan `kategori` bertipe string serta `gula_100g` bertipe double.
+
+```powershell
+& .\.venv\Scripts\python.exe -m src.bandingkan_format
+```
+
+Gunakan opsi `--uji-kecil` untuk menjalankan pemeriksaan kecil saja. Berkas CSV dan Parquet tanpa kompresi berada di `data/spark_tmp/tahap_07/kecil/` dan `data/spark_tmp/tahap_07/penuh/`. CSV ditulis dengan modul Python `csv`. [Penulis Parquet lokal](src/TulisParquetLokal.java) memakai pustaka Apache Parquet yang tersedia bersama PySpark karena penulisan melalui Hadoop memerlukan komponen native Windows di laptop ini.
+
+Setiap format disiapkan dalam empat bagian dari baris yang sama. PySpark `local[4]` membaca dan mengagregasi setiap format empat kali. Urutan per putaran adalah CSV–Parquet, Parquet–CSV, CSV–Parquet, lalu Parquet–CSV. Timer dimulai sebelum pembacaan dan berhenti setelah agregasi terkumpul. Waktu penyiapan dicatat terpisah, dan cache sistem operasi mengikuti akses berkas sebelumnya. [Bukti penyiapan](hasil/tahap_07_penyiapan.json) · [Log percobaan](hasil/tahap_07_percobaan.csv) · [Ringkasan format](hasil/tahap_07_ringkasan.csv).
+
+| Format tanpa kompresi | Baris produk-kategori | Ukuran total (byte) | Percobaan | Median (detik) |
+| --- | ---: | ---: | ---: | ---: |
+| CSV | 9.814 | 318.373 | 4 | 4,243 |
+| Parquet | 9.814 | 199.973 | 4 | 4,760 |
+
+Uji kecil memverifikasi 30 baris yang sama pada kedua format. Uji penuh memverifikasi seluruh 9.814 baris serta menghasilkan jumlah produk dan rata-rata gula yang sama per kategori pada kedelapan percobaan. Metadata setiap berkas Parquet menunjukkan codec `UNCOMPRESSED`.
 
 ## Pertanyaan dan hasil pengolahan
 

@@ -1,0 +1,217 @@
+{
+  "waktu": "2026-12-20T16:09:39+07:00",
+  "uji_kecil": {
+    "sumber": "1.000 baris pertama potongan 001",
+    "byte_sumber_jsonl": 18091688,
+    "setelah_penyaringan": true,
+    "isi_kedua_format_identik": true,
+    "jumlah_baris_valid": 30,
+    "kolom_dan_tipe": [
+      [
+        "kode_produk",
+        "string"
+      ],
+      [
+        "kategori",
+        "string"
+      ],
+      [
+        "gula_100g",
+        "double"
+      ]
+    ],
+    "codec_parquet": "UNCOMPRESSED",
+    "kompresi_csv": "none",
+    "jumlah_berkas_per_format": 4,
+    "durasi_penyaringan_detik": 12.103337,
+    "agregasi_referensi": [
+      {
+        "kategori": "en:biscuits",
+        "jumlah_produk_valid": 22,
+        "rata_rata_gula_100g": 32.27
+      },
+      {
+        "kategori": "en:chocolates",
+        "jumlah_produk_valid": 8,
+        "rata_rata_gula_100g": 50.0075
+      }
+    ],
+    "format": {
+      "csv": {
+        "jumlah_baris": 30,
+        "ukuran_byte": 1089,
+        "durasi_konversi_detik": 0.002616,
+        "berkas": [
+          {
+            "nama": "part-001.csv",
+            "byte": 286,
+            "sha256": "22e1daea145969f9ba6b3c1bb857f3a9a58201637b1cb8f8aa722c15010a5d39"
+          },
+          {
+            "nama": "part-002.csv",
+            "byte": 288,
+            "sha256": "dbd67d8fddcd043d86f2bd8041b7995fb9467ee45633570573b08e8bcef14539"
+          },
+          {
+            "nama": "part-003.csv",
+            "byte": 258,
+            "sha256": "b21ef444a6bd1434a57c6250393d3802632c5398604542c66a3b7e16cfaf5fe9"
+          },
+          {
+            "nama": "part-004.csv",
+            "byte": 257,
+            "sha256": "45e4e606d029c8b8f6d47ed82bd21f446c5142bf6743c126d41b18d626bedf81"
+          }
+        ]
+      },
+      "parquet": {
+        "jumlah_baris": 30,
+        "ukuran_byte": 3931,
+        "durasi_konversi_detik": 6.902856,
+        "berkas": [
+          {
+            "nama": "part-001.parquet",
+            "byte": 992,
+            "sha256": "cd83ef1859426fdfb1c7cbffb591c248cf8045b3fd754d4476479aadaa14be0a"
+          },
+          {
+            "nama": "part-002.parquet",
+            "byte": 992,
+            "sha256": "05e711409bb86e9e71dbc639e9dd026a576e046d9831562cabe39b9f858d32a3"
+          },
+          {
+            "nama": "part-003.parquet",
+            "byte": 965,
+            "sha256": "49661f2d071882946757d404d3ff324af02319945ea02d2d5db6a9b5af2f0847"
+          },
+          {
+            "nama": "part-004.parquet",
+            "byte": 982,
+            "sha256": "93df65edb886db178b3f33748aa9c58f5b2609a5a1357964b8aa30985a7a7baf"
+          }
+        ]
+      }
+    }
+  },
+  "uji_penuh": {
+    "sumber": "manifest input 6 GB Tahap 03",
+    "byte_sumber_jsonl": 5999717411,
+    "setelah_penyaringan": true,
+    "isi_kedua_format_identik": true,
+    "jumlah_baris_valid": 9814,
+    "kolom_dan_tipe": [
+      [
+        "kode_produk",
+        "string"
+      ],
+      [
+        "kategori",
+        "string"
+      ],
+      [
+        "gula_100g",
+        "double"
+      ]
+    ],
+    "codec_parquet": "UNCOMPRESSED",
+    "kompresi_csv": "none",
+    "jumlah_berkas_per_format": 4,
+    "durasi_penyaringan_detik": 36.435389,
+    "agregasi_referensi": [
+      {
+        "kategori": "en:biscuits",
+        "jumlah_produk_valid": 7044,
+        "rata_rata_gula_100g": 31.804237934432642
+      },
+      {
+        "kategori": "en:breakfast-cereals",
+        "jumlah_produk_valid": 1106,
+        "rata_rata_gula_100g": 18.977861058142725
+      },
+      {
+        "kategori": "en:chocolates",
+        "jumlah_produk_valid": 1664,
+        "rata_rata_gula_100g": 44.26532652738741
+      }
+    ],
+    "format": {
+      "csv": {
+        "jumlah_baris": 9814,
+        "ukuran_byte": 318373,
+        "durasi_konversi_detik": 0.03276,
+        "berkas": [
+          {
+            "nama": "part-001.csv",
+            "byte": 79629,
+            "sha256": "bc40cab7c7da0be166e8b476c1bd9a133335463b458beb93d6ebe44df55f6e26"
+          },
+          {
+            "nama": "part-002.csv",
+            "byte": 79568,
+            "sha256": "e77e305460187dd0ec36a5858beb1c0c84b57f579f63a756b1f689a22cc55265"
+          },
+          {
+            "nama": "part-003.csv",
+            "byte": 79428,
+            "sha256": "f3cc79931a831292df55aa8ef1831b4772f5d662bbdfe776cc36b733b0623a97"
+          },
+          {
+            "nama": "part-004.csv",
+            "byte": 79748,
+            "sha256": "83e72627d610d56a43e791af63b9be376baff4ca642c4cf3807cb3c585e6183e"
+          }
+        ]
+      },
+      "parquet": {
+        "jumlah_baris": 9814,
+        "ukuran_byte": 199973,
+        "durasi_konversi_detik": 8.933417,
+        "berkas": [
+          {
+            "nama": "part-001.parquet",
+            "byte": 49989,
+            "sha256": "d86b84b6b4aa7d128fff9de672e32b1509aac5034bc4f7a98a7d74dd7ee0d6a6"
+          },
+          {
+            "nama": "part-002.parquet",
+            "byte": 49971,
+            "sha256": "5b67c5bc740060d0efd58ed7b5477c19c31ea1277364b0eda84adf1d40759063"
+          },
+          {
+            "nama": "part-003.parquet",
+            "byte": 49969,
+            "sha256": "e5d496ffd42096e8b35bbac34f16a5e163451ec2d2637836f872e293b0348d82"
+          },
+          {
+            "nama": "part-004.parquet",
+            "byte": 50044,
+            "sha256": "cdb393b3509fc70b134eb4692963cece8db691bf3d990ebb90ac898a5ef413a3"
+          }
+        ]
+      }
+    }
+  },
+  "thread": 4,
+  "urutan_per_putaran": [
+    [
+      "csv",
+      "parquet"
+    ],
+    [
+      "parquet",
+      "csv"
+    ],
+    [
+      "csv",
+      "parquet"
+    ],
+    [
+      "parquet",
+      "csv"
+    ]
+  ],
+  "batas_partisi_byte": 4194304,
+  "pemanasan": "Spark range(1).count() sebelum timer, cache sistem operasi alami",
+  "interval_pengukuran": "Dari pembacaan format sampai hasil agregasi terkumpul",
+  "penulis": "Python csv dan Apache Parquet Java dengan output file lokal"
+}
