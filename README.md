@@ -14,6 +14,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 03 · Penyiapan data mentah | Terverifikasi | [Ringkasan skenario](data/manifest/skenario.csv) mencatat 24 potongan JSONL dan total 5.999.717.411 byte pada input terbesar. |
 | 04 · Pemeriksaan dan penyaringan data | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 1.000 rekaman sebelum penyaringan, 29 rekaman lolos, dan 30 baris produk-kategori. |
 | 05 · Validasi agregasi gula | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) mencatat 3 biskuit valid dengan rata-rata 8 g per 100 g pada `local[1]`, `local[2]`, dan `local[4]`. |
+| 06A · Demo penggunaan cache RAM | Terverifikasi | [Bukti cache](hasil/tahap_06a_cache.json) mencatat 2 dari 2 partisi di RAM, sebesar 5.759 byte. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -58,6 +59,16 @@ Jalankan sel Tahap 05 di notebook dengan kernel `.venv` setelah sesi Spark sebel
 Hitungan manual memberi **3 produk biskuit valid dengan rata-rata (8 + 16 + 0) ÷ 3 = 8 g per 100 g**. Sel memeriksa keputusan penyaringan untuk ketujuh rekaman dan membandingkan jumlah produk serta rata-rata dengan hitungan manual pada setiap sesi. Tag biskuit berulang pada `UJI-01` dihitung sekali.
 
 Hasil tersimpan di notebook. Ketiga konfigurasi menghasilkan **3 produk valid dan rata-rata 8 g per 100 g**, sesuai hitungan manual. Semua sesi Spark ditutup setelah pengujian.
+
+### Menjalankan ulang Tahap 06A
+
+Jalankan demo cache dengan Python dari `.venv`. Opsi `--tahan-detik 30` memberi waktu untuk melihat Spark UI.
+
+```powershell
+& .\.venv\Scripts\python.exe -m src.demo_cache --hasil hasil/ulang_tahap_06 --tahan-detik 30
+```
+
+**06A · Cache RAM.** Skrip membaca satu potongan JSONL berukuran 249.993.081 byte, menyaringnya dengan aturan Tahap 04, dan mengisi cache `MEMORY_ONLY` dengan aksi `count()`. Dari 348 baris produk-kategori, Spark UI menunjukkan **5.759 byte di RAM, 2 dari 2 partisi tersimpan, dan 0 byte cache di disk**. Sesi demo ditutup sebelum 06B. [Salinan tab Storage](hasil/tahap_06a_storage.html) · [Metrik cache](hasil/tahap_06a_cache.json).
 
 ## Pertanyaan dan hasil pengolahan
 

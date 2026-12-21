@@ -1,0 +1,54 @@
+{
+  "waktu_pengambilan": "2026-12-20T15:20:44+07:00",
+  "aplikasi": "local-1797754830037",
+  "spark": "3.5.8",
+  "master": "local[2]",
+  "file_input": "data/raw/openfoodfacts_001.jsonl",
+  "ukuran_input_byte": 249993081,
+  "baris_produk_kategori": 348,
+  "pengaturan_cache": "MEMORY_ONLY",
+  "url_tab_storage_saat_demo": "http://127.0.0.1:4040/storage/",
+  "salinan_tab_storage": "tahap_06a_storage.html",
+  "rdd_storage": {
+    "id": 4,
+    "name": "*(1) Project [kode_produk#14, kategori#75, gula_100g#28]\n+- *(1) Generate explode(kategori_target#49), [kode_produk#14, gula_100g#28], false, [kategori#75]\n   +- *(1) Project [code#0 AS kode_produk#14, try_cast(nutriments#6.sugars_100g as double) AS gula_100g#28, array_intersect(coalesce(categories_tags#1, []), [en:biscuits,en:breakfast-cereals,en:chocolates]) AS kategori_target#49]\n      +- *(1) Filter (CASE WHEN array_contains(coalesce(categories_tags#1, []), en:beverages) THEN false WHEN (size(array_intersect(coalesce(categories_tags#1, []), [en:biscuits,en:breakfast-cereals,en:chocolates]), true) = 0) THEN false WHEN NOT CASE WHEN (isnull(trim(nutriments#6.sugars_100g, None)) OR (trim(nutriments#6.sugars_100g, None) = )) THEN kosong WHEN isnull(try_cast(nutriments#6.sugars_100g as double)) THEN gagal dikonversi WHEN (isnan(try_cast(nutriments#6.sugars_100g as double)) OR ((try_cast(nutriments#6.sugars_100g as double) < 0.0) OR (try_cast(nutriments#6.sugars_100g as double) > 100.0))) THEN di luar rentan...",
+    "numPartitions": 2,
+    "numCachedPartitions": 2,
+    "storageLevel": "Memory Serialized 1x Replicated",
+    "memoryUsed": 5759,
+    "diskUsed": 0,
+    "dataDistribution": [
+      {
+        "address": "127.0.0.1:55325",
+        "memoryUsed": 5759,
+        "memoryRemaining": 455435041,
+        "diskUsed": 0,
+        "onHeapMemoryUsed": 5759,
+        "offHeapMemoryUsed": 0,
+        "onHeapMemoryRemaining": 455435041,
+        "offHeapMemoryRemaining": 0
+      }
+    ],
+    "partitions": [
+      {
+        "blockName": "rdd_4_1",
+        "storageLevel": "Memory Serialized 1x Replicated",
+        "memoryUsed": 2582,
+        "diskUsed": 0,
+        "executors": [
+          "driver"
+        ]
+      },
+      {
+        "blockName": "rdd_4_0",
+        "storageLevel": "Memory Serialized 1x Replicated",
+        "memoryUsed": 3177,
+        "diskUsed": 0,
+        "executors": [
+          "driver"
+        ]
+      }
+    ]
+  },
+  "sesi_demo_ditutup": true
+}
