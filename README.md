@@ -17,6 +17,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 06A · Demo penggunaan cache RAM | Terverifikasi | [Bukti cache](hasil/tahap_06a_cache.json) mencatat 2 dari 2 partisi di RAM, sebesar 5.759 byte. |
 | 06B · Benchmark utama | Terverifikasi | [Log benchmark](hasil/tahap_06b_benchmark.csv) mencatat 27 percobaan berhasil dengan hasil agregasi konsisten untuk setiap ukuran input. |
 | 07 · Perbandingan CSV dan Parquet | Terverifikasi | [Ringkasan format](hasil/tahap_07_ringkasan.csv) mencatat 8 percobaan pada 9.814 baris yang identik dan ringkasan gula yang sama. |
+| 08 · Susun hasil dan interpretasi | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) menyimpan tabel gula, sembilan ringkasan benchmark, grafik median waktu, dan perbandingan CSV vs Parquet. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -103,6 +104,16 @@ Setiap format disiapkan dalam empat bagian dari baris yang sama. PySpark `local[
 | Parquet | 9.814 | 199.973 | 4 | 4,760 |
 
 Uji kecil memverifikasi 30 baris yang sama pada kedua format. Uji penuh memverifikasi seluruh 9.814 baris serta menghasilkan jumlah produk dan rata-rata gula yang sama per kategori pada kedelapan percobaan. Metadata setiap berkas Parquet menunjukkan codec `UNCOMPRESSED`.
+
+### Tabel gula skenario 6 GB pada Tahap 08
+
+Jalankan sel Poin 1 Tahap 08 di notebook untuk membuat ulang [tabel gula](hasil/tahap_08_tabel_gula.csv). Sel memeriksa sembilan hasil dari skenario 6 GB, lalu memakai pengulangan pertama pada `local[1]` sebagai rujukan. Tabel mencakup produk dalam potongan arsip **5.999.717.411 byte** yang lolos penyaringan Tahap 04. [Log Tahap 06B](hasil/tahap_06b_benchmark.csv).
+
+### Merangkum benchmark dan format pada Tahap 08
+
+Ama bertanggung jawab atas penyusunan hasil dan interpretasi. Jalankan dua sel kode Tahap 08 dengan kernel `.venv`. Sel kedua menggunakan [src/susun_hasil.py](src/susun_hasil.py) untuk membuat [tabel sembilan kombinasi](hasil/tahap_08_tabel_benchmark.csv), [grafik median waktu](hasil/tahap_08_grafik_median_waktu.png), dan tampilan [tabel CSV vs Parquet](hasil/tahap_07_ringkasan.csv). Angka tabel berasal dari [log Tahap 06B](hasil/tahap_06b_benchmark.csv) dan [log Tahap 07](hasil/tahap_07_percobaan.csv).
+
+Pada input yang sama, kenaikan dari 1 ke 4 thread memberi percepatan **1,40× pada 1 GB**, **2,30× pada 3 GB**, dan **2,56× pada 6 GB**. Pada thread yang sama, median durasi meningkat seiring bertambahnya ukuran input dan jumlah partisi. Penjelasan lengkap beserta angka RAM tersedia dan konteks perbandingan format tercatat di [notebook proyek](Proyek_Open_Food_Facts.ipynb).
 
 ## Pertanyaan dan hasil pengolahan
 
