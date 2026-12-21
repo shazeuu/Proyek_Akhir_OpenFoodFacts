@@ -18,6 +18,7 @@ Evaluasi Kinerja PySpark pada Agregasi Kandungan Gula Produk Pangan dan Perbandi
 | 06B · Benchmark utama | Terverifikasi | [Log benchmark](hasil/tahap_06b_benchmark.csv) mencatat 27 percobaan berhasil dengan hasil agregasi konsisten untuk setiap ukuran input. |
 | 07 · Perbandingan CSV dan Parquet | Terverifikasi | [Ringkasan format](hasil/tahap_07_ringkasan.csv) mencatat 8 percobaan pada 9.814 baris yang identik dan ringkasan gula yang sama. |
 | 08 · Susun hasil dan interpretasi | Terverifikasi | [Notebook proyek](Proyek_Open_Food_Facts.ipynb) menyimpan tabel gula, sembilan ringkasan benchmark, grafik median waktu, dan perbandingan CSV vs Parquet. |
+| 09 - Dokumen laporan dan demo | Persiapan | [Naskah, panduan layar, dan format laporan](docs/tahap_09) tersedia. Laporan akhir, logbook, dan rekaman demo masih perlu dilengkapi. |
 
 ### Menjalankan ulang uji Tahap 02
 
@@ -114,6 +115,14 @@ Jalankan sel Poin 1 Tahap 08 di notebook untuk membuat ulang [tabel gula](hasil/
 Ama bertanggung jawab atas penyusunan hasil dan interpretasi. Jalankan dua sel kode Tahap 08 dengan kernel `.venv`. Sel kedua menggunakan [src/susun_hasil.py](src/susun_hasil.py) untuk membuat [tabel sembilan kombinasi](hasil/tahap_08_tabel_benchmark.csv), [grafik median waktu](hasil/tahap_08_grafik_median_waktu.png), dan tampilan [tabel CSV vs Parquet](hasil/tahap_07_ringkasan.csv). Angka tabel berasal dari [log Tahap 06B](hasil/tahap_06b_benchmark.csv) dan [log Tahap 07](hasil/tahap_07_percobaan.csv).
 
 Pada input yang sama, kenaikan dari 1 ke 4 thread memberi percepatan **1,40× pada 1 GB**, **2,30× pada 3 GB**, dan **2,56× pada 6 GB**. Pada thread yang sama, median durasi meningkat seiring bertambahnya ukuran input dan jumlah partisi. Penjelasan lengkap beserta angka RAM tersedia dan konteks perbandingan format tercatat di [notebook proyek](Proyek_Open_Food_Facts.ipynb).
+
+### Persiapan Tahap 09
+
+- [Naskah narasi demo revisi](docs/tahap_09/Naskah_Narasi_Demo_Open_Food_Facts_Revisi.pdf)
+- [Panduan tampilan layar](docs/tahap_09/Panduan_Layar_Rekaman_Demo_Open_Food_Facts.pdf)
+- [Format laporan akhir](docs/tahap_09/Format_Laporan_Akhir_Open_Food_Facts.pdf)
+
+Laporan akhir, logbook, dan rekaman demo masih perlu dilengkapi.
 
 ## Pertanyaan dan hasil pengolahan
 
